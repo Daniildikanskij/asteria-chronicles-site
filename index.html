@@ -15,26 +15,38 @@
 <a class="logo" href="#developer"><svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 6h16c6 0 8 9 9 18 1 7-5 8-9 3l-3-4H15l-3 4c-4 5-10 4-9-3C4 15 6 6 12 6Z"/><path d="M10 15h7m-3.5-3.5v7M26 17h.5m3-4h.5"/></svg>Игры для Android</a>
 <nav aria-label="Разделы"><a href="#games">Игры</a><a href="#shots">Галерея</a><a href="#release">Релизы</a><a href="#support">Помощь</a></nav></header>
 <main>
-<div id="intro"><div class="eyebrow">Портфолио независимого разработчика</div>
-<h1>Каталог игр<span>.</span></h1></div>
+<div id="intro" data-scene="0">
+<div class="scene" aria-hidden="true"></div>
+<div class="hero">
+<div class="eyebrow">Независимый разработчик</div>
+<h1>Инди-игры<br><span>для Android</span></h1>
+<a class="cta" href="#games">Выбрать игру <b>↓</b></a>
+</div>
+<div class="switcher">
+<a href="#story" id="featured" aria-live="polite">Asteria Chronicles</a>
+<button type="button" aria-label="Предыдущая игра" hidden>←</button>
+<button type="button" aria-label="Следующая игра" hidden>→</button>
+</div>
+</div>
 <div id="games">
+<h2>Каталог игр</h2>
 <a class="card story" href="#story">
 <img src="warden.png" alt="">
 <div class="copy"><div class="genre">Фэнтези RPG</div>
 <h2>Asteria Chronicles</h2><p>Соберите отряд из пяти героев и защитите шесть печатей от сил Раскола.</p>
-<div class="status">Android · В разработке</div>
+<div class="status">В разработке</div>
 <strong>Об игре <span>→</span></strong></div></a>
 <a class="card cable" href="#cable">
 <img src="power.svg" alt="">
 <div class="copy"><div class="genre">Головоломка</div>
 <h2>Кабельный хаос</h2><p>Поверните провода, устраните обрывы и верните свет в город.</p>
-<div class="status">Android · Готовится к выходу</div>
+<div class="status">Готовится к выходу</div>
 <strong>Об игре <span>→</span></strong></div></a>
 <a class="card moon" href="#moon">
 <img src="garden.svg" alt="">
 <div class="copy"><div class="genre">Пазлы и аркада · 18+</div>
 <h2>Лунный сад</h2><p>Собирайте портреты из фрагментов и ловите цветы в десяти главах сада.</p>
-<div class="status">Android · Готовится к выходу</div>
+<div class="status">Готовится к выходу</div>
 <strong>Об игре <span>→</span></strong></div></a>
 </div>
 <section id="story">
@@ -61,11 +73,11 @@
 <h2>От квартиры до подстанции</h2>
 <p>Пройдите восемь уровней. Касайтесь проводов, чтобы повернуть их и соединить лампы с источником питания. Следите за нагрузкой и ремонтируйте повреждённые участки сети.</p>
 <div class="gallery screens">
-<a href="Map.png"><img loading="lazy" src="Map.png" alt="Карта города">Карта города</a>
-<a href="Day.png"><img loading="lazy" src="Day.png" alt="Подстанция днём">Подстанция днём</a>
-<a href="Night.png"><img loading="lazy" src="Night.png" alt="Подстанция ночью">Подстанция ночью</a>
+<a href="Map.png"><img width="720" height="1280" loading="lazy" src="Map.png" alt="Карта города">Карта города</a>
+<a href="Day.png"><img width="720" height="1280" loading="lazy" src="Day.png" alt="Подстанция днём">Подстанция днём</a>
+<a href="Night.png"><img width="720" height="1280" loading="lazy" src="Night.png" alt="Подстанция ночью">Подстанция ночью</a>
 </div></section>
-<section id="moon"><div class="eyebrow">Лунный сад · 18+</div>
+<section id="moon"><div class="garden-art" aria-hidden="true"></div><div class="eyebrow">Лунный сад · 18+</div>
 <h2>Десять глав, два режима</h2>
 <div class="grid modes"><article><h3>50 пазлов</h3><p>Меняйте местами две детали, пока портрет не сложится. Подсказка покажет удачную пару. Время не ограничено, но для трёх звёзд нужно уложиться в заданное число ходов.</p></article><article><h3>50 цветочных уровней</h3><p>Ловите цветы до исчезновения ободка. Золотые приносят больше очков, голубые требуют двойного касания. В настройках можно отключить таймер.</p></article></div></section>
 
@@ -87,6 +99,19 @@
 <footer><span>Игры для Android</span><a href="#developer">Наверх ↑</a></footer>
 <dialog aria-label="Скриншот игры" hidden><img alt=""><button type="button" aria-label="Закрыть">×</button></dialog>
 <script>
+const intro=document.querySelector('#intro')
+const featured=document.querySelector('#featured')
+const games=[...document.querySelectorAll('.card')]
+intro.querySelectorAll('button').forEach((button,index)=>{
+ button.hidden=false
+ button.onclick=()=>{
+  const next=(Number(intro.dataset.scene)+(index?1:-1)+games.length)%games.length
+  intro.dataset.scene=next
+  featured.href=games[next].hash
+  featured.textContent=games[next].querySelector('h2').textContent
+ }
+})
+
 const modal=document.querySelector('dialog'),picture=modal.querySelector('img')
 if(typeof modal.showModal==='function'){
  modal.hidden=false
