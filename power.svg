@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+<defs>
+<radialGradient id="bg"><stop stop-color="#108b83"/><stop offset="1" stop-color="#09324b"/></radialGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#59fadb" opacity=".4"/></pattern>
+<g id="wire" fill="none" stroke="#54ffdb" stroke-width="5"><path d="M0 120h55q15 0 15-15V66q0-16 16-16h14M70 120h55M0 175h85l28 28h39"/><circle cx="110" cy="50" r="10"/><circle cx="160" cy="203" r="7"/><path d="M0 70h38V0M56 240v-29H0" opacity=".4"/></g>
+</defs>
+<path fill="url(#bg)" d="M0 0h400v240H0z"/><path fill="url(#grid)" d="M0 0h400v240H0z"/>
+<use href="#wire"/><use href="#wire" transform="rotate(180 200 120)"/>
+<circle cx="200" cy="120" r="74" stroke="#46f9c9" stroke-width="6" fill="#082c42"/>
+<circle cx="200" cy="120" r="63" stroke="#118988" stroke-width="2" fill="none"/>
+<path fill="#ffe175" d="M214 65l-55 65h37l-12 47 58-70h-40Z"/>
+</svg>

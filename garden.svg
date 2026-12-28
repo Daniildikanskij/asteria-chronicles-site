@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#312267"/><stop offset=".7" stop-color="#ec87bc"/><stop offset="1" stop-color="#fccea9"/></linearGradient>
+<pattern id="stars" width="93" height="76" patternUnits="userSpaceOnUse"><path fill="#fff" d="M25 14l1 5 4 1-4 1-1 5-1-5-4-1 4-1Z"/><circle cx="74" cy="50" r="1" fill="white"/></pattern>
+<path id="leaf" d="M0 0Q-25-24 0-51Q25-24 0 0"/>
+<g id="flower" fill="#ffb5d6"><use href="#leaf"/><use href="#leaf" transform="rotate(42)" fill="#fb85ba"/><use href="#leaf" transform="rotate(-42)" fill="#fb85ba"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h400v240H0z"/><path fill="url(#stars)" d="M0 0h400v150H0z"/>
+<circle cx="200" cy="101" r="75" fill="#fff" opacity=".1"/><circle cx="200" cy="101" r="55" fill="#fff2cb"/>
+<path fill="#86509a" d="M0 77Q150 126 237 188L400 75V240H0"/>
+<path fill="#512e76" d="M0 190Q104 166 171 170T400 92V240H0"/>
+<path fill="#231c53" d="M0 126Q190 275 400 132V240H0"/>
+<use href="#flower" transform="translate(78 226) rotate(-17)"/><use href="#flower" transform="translate(310 220) rotate(16) scale(.8)"/><use href="#flower" transform="translate(365 213) scale(1.3)"/>
+</svg>
